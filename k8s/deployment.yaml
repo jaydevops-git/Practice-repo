@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: practice-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: practice-web
+  template:
+    metadata:
+      labels:
+        app: practice-web
+    spec:
+      imagePullSecrets:
+        - name: ecr-creds
+      containers:
+        - name: web
+          image: 678080238090.dkr.ecr.eu-north-1.amazonaws.com/practice-repo:REPLACE_WITH_SHA
+          ports:
+            - containerPort: 80
